@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Info Assistant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background: #004080;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      flex-direction: row;
+      padding: 1rem;
+    }
+    .info-panel, .chat-panel {
+      flex: 1;
+      margin: 0.5rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .chat-log {
+      height: 300px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+    .chat-log p {
+      margin: 0.5rem 0;
+    }
+    input[type="text"] {
+      width: 70%;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      margin-left: 0.5rem;
+      background: #004080;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0059b3;
+    }
+    .button-group {
+      display: flex;
+      justify-content: flex-start;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Campus Info Assistant</h1>
+  <p id="greeting">Your smart companion for campus queries</p>
+</header>
+
+<div class="container">
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <h2>📅 Campus Modules</h2>
+    <ul>
+      <li><strong>Academic Schedule:</strong> Mon–Fri, 9 AM – 5 PM</li>
+      <li><strong>Library Hours:</strong> 8 AM – 8 PM</li>
+      <li><strong>Cafeteria Menu:</strong> Pasta, Sandwiches, Fruit Bowl</li>
+      <li><strong>Upcoming Events:</strong> Tech Fest (Sep 20), AI Talk (Sep 25)</li>
+      <li><strong>Admin Help:</strong> ID cards, Fee Payment, Certificates</li>
+      <li><strong>Sports Facilities:</strong> Open 6 AM – 9 PM (Football, Basketball, Gym)</li>
+      <li><strong>Hostel Info:</strong> Separate blocks for boys & girls, Wi-Fi, Laundry</li>
+      <li><strong>Contact:</strong> campus.support@example.edu</li>
+    </ul>
+  </div>
+
+  <!-- Chat Panel -->
+  <div class="chat-panel">
+    <h2>💬 Ask Me Anything</h2>
+    <div class="chat-log" id="chatLog">
+      <p><strong>Bot:</strong> Hi there! Ask me about campus timings, events, or services.</p>
+    </div>
+    <div class="button-group">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button onclick="handleQuery()">Send</button>
+      <button onclick="clearChat()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function handleQuery() {
+    const input = document.getElementById('userInput').value.trim();
+    const chatLog = document.getElementById('chatLog');
+
+    if (!input) return;
+
+    const userMsg = document.createElement('p');
+    userMsg.innerHTML = `<strong>You:</strong> ${input}`;
+    chatLog.appendChild(userMsg);
+
+    let response = "🤔 Sorry, I didn't understand that. Try asking about library, events, or hostel.";
+
+    const lowerInput = input.toLowerCase();
+
+    if (lowerInput.includes("library")) {
+      response = "📚 The library is open from 8 AM to 8 PM.";
+    } else if (lowerInput.includes("cafeteria")) {
+      response = "🍽️ Today's menu includes pasta, sandwiches, and fruit bowls.";
+    } else if (lowerInput.includes("event")) {
+      response = "🎉 Upcoming events: Tech Fest on Sep 20 and AI Talk on Sep 25.";
+    } else if (lowerInput.includes("schedule")) {
+      response = "📅 Classes run Monday to Friday, 9 AM to 5 PM.";
+    } else if (lowerInput.includes("admin")) {
+      response = "🗂️ For ID cards, fee payment, and certificates, visit the admin office between 10 AM and 4 PM.";
+    } else if (lowerInput.includes("sports")) {
+      response = "🏀 Sports facilities are open from 6 AM to 9 PM. We offer football, basketball, and a gym.";
+    } else if (lowerInput.includes("hostel")) {
+      response = "🏠 Hostels have separate blocks for boys and girls, with Wi-Fi and laundry services.";
+    } else if (lowerInput.includes("contact")) {
+      response = "📧 You can reach campus support at campus.support@example.edu.";
+    }
+
+    const botMsg = document.createElement('p');
+    botMsg.innerHTML = `<strong>Bot:</strong> ${response}`;
+    chatLog.appendChild(botMsg);
+
+    document.getElementById('userInput').value = "";
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function clearChat() {
+    const chatLog = document.getElementById('chatLog');
+    chatLog.innerHTML = `<p><strong>Bot:</strong> Chat cleared. Ask me anything!</p>`;
+  }
+
+  function setGreeting() {
+    const hour = new Date().getHours();
+    const greeting = document.getElementById('greeting');
+    if (hour < 12) {
+      greeting.textContent = "Good morning! Your smart companion for campus queries";
+    } else if (hour < 18) {
+      greeting.textContent = "Good afternoon! Your smart companion for campus queries";
+    } else {
+      greeting.textContent = "Good evening! Your smart companion for campus queries";
+    }
+  }
+
+  setGreeting();
+</script>
+
+</body>
+</html>
